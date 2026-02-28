@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean View Resort - Reservation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌊 Ocean View Resort</h1>
+            <p>Beachside Hotel Reservation System</p>
+        </header>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="section active">
+            <div class="card">
+                <h2>🔐 Staff Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Main Menu Section -->
+        <div id="mainMenuSection" class="section">
+            <div class="card">
+                <h2>🏨 Main Menu</h2>
+                <div class="menu-grid">
+                    <button class="menu-btn" onclick="showSection('addReservationSection')">
+                        <span class="icon">➕</span>
+                        <span>Add New Reservation</span>
+                    </button>
+                    <button class="menu-btn" onclick="showSection('displayReservationSection')">
+                        <span class="icon">👁️</span>
+                        <span>Display Reservation</span>
+                    </button>
+                    <button class="menu-btn" onclick="showSection('calculateBillSection')">
+                        <span class="icon">💰</span>
+                        <span>Calculate Bill</span>
+                    </button>
+                    <button class="menu-btn" onclick="showSection('helpSection')">
+                        <span class="icon">❓</span>
+                        <span>Help</span>
+                    </button>
+                    <button class="menu-btn logout-btn" onclick="logout()">
+                        <span class="icon">🚪</span>
+                        <span>Exit System</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Reservation Section -->
+        <div id="addReservationSection" class="section">
+            <div class="card">
+                <h2>➕ Add New Reservation</h2>
+                <form id="reservationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reservationNumber">Reservation Number:</label>
+                            <input type="text" id="reservationNumber" placeholder="Enter reservation number (e.g., B001, B002)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestName">Guest Name:</label>
+                            <input type="text" id="guestName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address:</label>
+                        <textarea id="address" rows="2" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number:</label>
+                            <input type="tel" id="contactNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roomType">Room Type:</label>
+                            <select id="roomType" required>
+                                <option value="">Select Room Type</option>
+                                <option value="Standard">Standard Room - $100/night</option>
+                                <option value="Deluxe">Deluxe Room - $150/night</option>
+                                <option value="Suite">Ocean Suite - $250/night</option>
+                                <option value="Presidential">Presidential Suite - $500/night</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkInDate">Check-in Date:</label>
+                            <input type="date" id="checkInDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOutDate">Check-out Date:</label>
+                            <input type="date" id="checkOutDate" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Reservation</button>
+                        <button type="button" class="btn btn-secondary" onclick="showSection('mainMenuSection')">Back to Menu</button>
+                    </div>
+                </form>
+                <div id="reservationMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Display Reservation Section -->
+        <div id="displayReservationSection" class="section">
+            <div class="card">
+                <h2>👁️ Display Reservation Details</h2>
+                <div class="form-group">
+                    <label for="searchReservationNumber">Reservation Number:</label>
+                    <input type="text" id="searchReservationNumber" placeholder="Enter reservation number">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="searchReservation()">Search</button>
+                    <button class="btn btn-secondary" onclick="showSection('mainMenuSection')">Back to Menu</button>
+                </div>
+                <div id="reservationDetails" class="reservation-details"></div>
+            </div>
+        </div>
+
+        <!-- Calculate Bill Section -->
+        <div id="calculateBillSection" class="section">
+            <div class="card">
+                <h2>💰 Calculate Bill</h2>
+                <div class="form-group">
+                    <label for="billReservationNumber">Reservation Number:</label>
+                    <input type="text" id="billReservationNumber" placeholder="Enter reservation number">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="calculateBill()">Calculate Bill</button>
+                    <button class="btn btn-secondary" onclick="showSection('mainMenuSection')">Back to Menu</button>
+                </div>
+                <div id="billDetails" class="bill-details"></div>
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div id="helpSection" class="section">
+            <div class="card">
+                <h2>❓ Help Section</h2>
+                <div class="help-content">
+                    <h3>How to Use the Reservation System</h3>
+                    
+                    <div class="help-item">
+                        <h4>🔐 Login</h4>
+                        <p>Enter your username and password to access the system. Contact your administrator if you need login credentials.</p>
+                    </div>
+
+                    <div class="help-item">
+                        <h4>➕ Add New Reservation</h4>
+                        <ul>
+                            <li>Enter a unique reservation number manually (simple format like B001, B002)</li>
+                            <li>Examples: B001, B002, B003, etc.</li>
+                            <li>Make sure each reservation number is unique</li>
+                            <li>Fill in all guest details including name, address, and contact number</li>
+                            <li>Select the appropriate room type</li>
+                            <li>Choose check-in and check-out dates</li>
+                            <li>Click "Save Reservation" to confirm</li>
+                        </ul>
+                    </div>
+
+                    <div class="help-item">
+                        <h4>👁️ Display Reservation</h4>
+                        <p>Enter the reservation number to view complete booking details including guest information and stay dates.</p>
+                    </div>
+
+                    <div class="help-item">
+                        <h4>💰 Calculate Bill</h4>
+                        <p>Enter the reservation number to generate a detailed bill showing:</p>
+                        <ul>
+                            <li>Number of nights stayed</li>
+                            <li>Room rate per night</li>
+                            <li>Total accommodation cost</li>
+                            <li>Final amount due</li>
+                        </ul>
+                    </div>
+
+                    <div class="help-item">
+                        <h4>🏨 Room Types and Rates</h4>
+                        <ul>
+                            <li><strong>Standard Room:</strong> $100 per night</li>
+                            <li><strong>Deluxe Room:</strong> $150 per night</li>
+                            <li><strong>Ocean Suite:</strong> $250 per night</li>
+                            <li><strong>Presidential Suite:</strong> $500 per night</li>
+                        </ul>
+                    </div>
+
+                    <div class="help-item">
+                        <h4>📞 Support</h4>
+                        <p>For technical assistance, contact the IT department at extension 555.</p>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="showSection('mainMenuSection')">Back to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
